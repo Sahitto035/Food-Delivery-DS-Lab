@@ -38,7 +38,7 @@ void addToList(int id, string name, string pass)
 void loadRiders()
 {
     riderHead = NULL; // start a new list
-    ifstream file("riders.txt");  // read rider data
+    ifstream file("data/riders.txt");  // read rider data
     int id;
     string name, pass;
     while (file >> id >> name >> pass)
@@ -48,7 +48,7 @@ void loadRiders()
 
 void saveRiders()
 {
-    ofstream file("riders.txt");
+    ofstream file("data/riders.txt");
     for (RiderNode* t = riderHead; t != NULL; t = t->next)
         file << t->id << " " << t->name << " " << t->pass << endl;
 //write rider data from linked list to rider.txt
@@ -107,7 +107,7 @@ int orderCount = 0;
 void loadOrders()
 {
     orderCount = 0;
-    ifstream file("orders.txt");
+    ifstream file("data/orders.txt");
     Order o;
     while (orderCount < 200 && file >> o.id >> o.customer >> o.area >> o.total >> o.payment >> o.riderId)
         orders[orderCount++] = o;
@@ -116,7 +116,7 @@ void loadOrders()
 
 void saveOrders()
 {
-    ofstream file("orders.txt");
+    ofstream file("data/orders.txt");
     for (int i = 0; i < orderCount; i++)
         file << orders[i].id << " " << orders[i].customer << " " << orders[i].area << " " << orders[i].total << " "
              << orders[i].payment << " " << orders[i].riderId << endl;

@@ -25,7 +25,7 @@ void registerCustomer()
     string u, p, fileUser, filePass;
     cout << "Choose a username: ";
     cin >> u;
-    ifstream in("customers.txt");
+    ifstream in("data/customers.txt");
     while (in >> fileUser >> filePass) // check if the username is already used
     {
         if (fileUser == u)
@@ -37,7 +37,7 @@ void registerCustomer()
     in.close();
     cout << "Choose a password: ";
     cin >> p;
-    ofstream file("customers.txt", ios::app); // app = add at the end of the file
+    ofstream file("data/customers.txt", ios::app); // app = add at the end of the file
     file << u << " " << p << endl;
     file.close();
     cout << "Registration done. Now you can login." << endl;
@@ -51,7 +51,7 @@ string customerLogin()
     cin >> u;
     cout << "Password: ";
     cin >> p;
-    ifstream file("customers.txt");
+    ifstream file("data/customers.txt");
     while (file >> fileUser >> filePass)
     {
         if (fileUser == u && filePass == p)
@@ -85,8 +85,8 @@ void customerArea()
 
 int main()
 {
-    loadFoods(); // read products.txt, make the array and the tree
-    loadAreas(); // read area.txt, make the road graph
+    loadFoods(); // read data/products.txt, make the array and the tree
+    loadAreas(); // read data/area.txt, make the road graph
     int choice;
     while (true)
     {

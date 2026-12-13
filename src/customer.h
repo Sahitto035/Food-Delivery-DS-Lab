@@ -134,7 +134,7 @@ void checkout(CartStack& cart, string username)
         int orderId = 1;
         if (orderCount > 0)
             orderId = orders[orderCount - 1].id + 1; // next order number
-        ofstream file("orders.txt", ios::app);       // the last 0 means no rider yet
+        ofstream file("data/orders.txt", ios::app); // the last 0 means no rider yet
         file << orderId << " " << username << " " << area << " " << total << " " << payText << " " << 0 << endl;
         file.close();
         assignOrders(); // the order goes to the first free rider

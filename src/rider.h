@@ -7,20 +7,20 @@ int areaCount = 0; // number of places, place 0 is the shop
 string areaNames[10];
 int roadMap[10][10]; // distance in km, 0 means no direct road
 
-// read area.txt: count, names, then the distance table
+// read data/area.txt: count, names, then the distance table
 void loadAreas()
 {
-    ifstream file("area.txt");
+    ifstream file("data/area.txt");
     if (!file)
     {
-        cout << "Cannot find area.txt in the folder of main.cpp." << endl;
+        cout << "Cannot find data/area.txt. Run the program from the project root." << endl;
         exit(0);
     }
     if (file.peek() == 0xEF) // some editors put 3 hidden bytes at the start, skip them
         file.ignore(3);
     if (!(file >> areaCount) || areaCount > 10)
     {
-        cout << "area.txt is found, but its first line must be the number of places (like 6)." << endl;
+        cout << "data/area.txt is found, but its first line must be the number of places (like 6)." << endl;
         exit(0);
     }
     for (int i = 0; i < areaCount; i++)

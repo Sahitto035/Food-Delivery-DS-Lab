@@ -90,7 +90,7 @@ void buildTree()
 // ---------------- food file ----------------
 void loadFoods()
 {
-    ifstream file("products.txt");
+    ifstream file("data/products.txt");
     if (file.peek() == 0xEF) // skip the 3 hidden bytes that some editors put at the start
         file.ignore(3);
     foodCount = 0;
@@ -102,7 +102,7 @@ void loadFoods()
 
 void saveFoods()
 {
-    ofstream file("products.txt");
+    ofstream file("data/products.txt");
     for (int i = 0; i < foodCount; i++)
         file << foods[i].id << " " << foods[i].name << " " << foods[i].price << endl;
     file.close();
