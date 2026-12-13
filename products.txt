@@ -1,0 +1,11 @@
+101 Rice_1kg 80
+102 Milk_1L 90
+103 Egg_Dozen 130
+104 Bread 50
+105 Burger 180
+106 pizza_small 50
+107 chicken_fry 60
+108 chicken_biryani 180
+109 chicken_burger 150
+110 Fried_rice 120
+111 French_fries 100
